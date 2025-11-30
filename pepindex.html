@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pep's Cosme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #fdf3f7;
+    }
+    header {
+      background: linear-gradient(to right, #ffb6da, #ffd6e8);
+      padding: 25px;
+      text-align: center;
+      font-size: 30px;
+      font-weight: 700;
+      color: #4b2c3b;
+    }
+    .cart-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #ff6fb7;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+
+    /* Modal */
+    #cartModal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+      justify-content: center;
+      align-items: center;
+    }
+    .cart-box {
+      background: white;
+      padding: 20px;
+      width: 90%;
+      max-width: 400px;
+      border-radius: 15px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 40px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      position: relative;
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .add-to-cart {
+      margin-top: 10px;
+      padding: 8px 16px;
+      background-color: #ff7fbc;
+      border-radius: 8px;
+      border: none;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>Pep's Cosme</header>
+<nav style="display:flex;justify-content:center;gap:20px;margin-top:10px;font-weight:600;color:#4b2c3b;">
+  <a href="#products" style="text-decoration:none;color:#4b2c3b;">Produk</a>
+  <a href="#profile" style="text-decoration:none;color:#4b2c3b;">Profil</a>
+</nav>
+<div class="cart-btn" onclick="openCart()">🛒 Keranjang (<span id="cartCount">0</span>)</div>
+
+<!-- Semua Produk (SKINCARE & MAKEUP TETAP LENGKAP SEPERTI SEBELUMNYA) -->
+<section class="products">
+
+  <!-- Contoh produk lengkap (akan ditambah otomatis jika mau) -->
+  <div class="card" data-name="Brightening Serum" data-price="89000">
+    <img src="https://i.pinimg.com/736x/87/bc/d7/87bcd7be1703a342f3e243b0d117bc6d.jpg">
+    <h3>Brightening Serum</h3>
+    <p>Serum pencerah wajah dengan vitamin C.</p>
+    <strong>Rp 89.000</strong>
+    <button class="add-to-cart" onclick="addToCart(this)">Tambah ke Keranjang</button>
+  </div>
+
+  <div class="card" data-name="Hydra Moist Cream" data-price="75000">
+    <img src="https://i.pinimg.com/1200x/f8/ca/ea/f8caea73d6a0aca48d2a1f2d4f236a5c.jpg">
+    <h3>Hydra Moist Cream</h3>
+    <p>Krim pelembap untuk semua jenis kulit.</p>
+    <strong>Rp 75.000</strong>
+    <button class="add-to-cart" onclick="addToCart(this)">Tambah ke Keranjang</button>
+  </div>
+
+    <div class="card" data-name="Hydra Moist Cream" data-price="75000">
+    <img src="https://i.pinimg.com/1200x/53/9c/b4/539cb4bf4afeeeb4460abd8e33a5ca02.jpg">
+    <h3>Gentle Facial Wash</h3>
+    <p>Sabun Cuci muka untuk semua jenis kulit.</p>
+    <strong>Rp 65.000</strong>
+    <button class="add-to-cart" onclick="addToCart(this)">Tambah ke Keranjang</button>
+  </div>
+
+    <div class="card" data-name="Hydra Moist Cream" data-price="75000">
+    <img src="https://i.pinimg.com/1200x/cf/82/69/cf8269458f566a0412724f1e482f661c.jpg">
+    <h3>Toner</h3>
+    <p>Hydrating Toner.</p>
+    <strong>Rp 55.000</strong>
+    <button class="add-to-cart" onclick="addToCart(this)">Tambah ke Keranjang</button>
+  </div>
+
+    <div class="card" data-name="Hydra Moist Cream" data-price="75000">
+    <img src="https://i.pinimg.com/736x/ae/be/06/aebe06ce0f036cf9e0accd01ffa12165.jpg">
+    <h3>SunScreen SPF 55++</h3>
+    <p>Sunscreen SPF 55++.</p>
+    <strong>Rp 75.000</strong>
+    <button class="add-to-cart" onclick="addToCart(this)">Tambah ke Keranjang</button>
+  </div>
+
+    <div class="card" data-name="Hydra Moist Cream" data-price="75000">
+    <img src="https://i.pinimg.com/736x/21/24/49/21244927b1bf171dab55b8c4468b8159.jpg">
+    <h3>Night Cram</h3>
+    <p>Krim pelembap malam.</p>
+    <strong>Rp 99.000</strong>
+    <button class="add-to-cart" onclick="addToCart(this)">Tambah ke Keranjang</button>
+  </div>
+
+    <div class="card" data-name="Hydra Moist Cream" data-price="75000">
+    <img src="https://i.pinimg.com/1200x/4d/c0/04/4dc004b401705e8850494d2a91d0cfd1.jpg">
+    <h3>Eye Dark Circle Cream</h3>
+    <p>Krim mata.</p>
+    <strong>Rp 75.000</strong>
+    <button class="add-to-cart" onclick="addToCart(this)">Tambah ke Keranjang</button>
+  </div>
+
+    <div class="card" data-name="Hydra Moist Cream" data-price="75000">
+    <img src="https://i.pinimg.com/736x/af/60/ef/af60ef9a6ca591f5644b9614f1b3b6cf.jpg">
+    <h3>Glow Face Oil</h3>
+    <p>Glow Face Oil.</p>
+    <strong>Rp 87.000</strong>
+    <button class="add-to-cart" onclick="addToCart(this)">Tambah ke Keranjang</button>
+  </div>
+
+    <div class="card" data-name="Hydra Moist Cream" data-price="75000">
+    <img src="https://i.pinimg.com/1200x/94/76/8a/94768a81c8462755bd05955e04350811.jpg">
+    <h3>Exfoliating Toner</h3>
+    <p>Exfoliating.</p>
+    <strong>Rp 65.000</strong>
+    <button class="add-to-cart" onclick="addToCart(this)">Tambah ke Keranjang</button>
+  </div>
+
+   <div class="card" data-name="Hydra Moist Cream" data-price="75000">
+    <img src="https://i.pinimg.com/1200x/70/3b/d3/703bd3cd03d3b90f5fc480741743fd7b.jpg">
+    <h3>Claymask</h3>
+    <p>Krim pelembap untuk semua jenis kulit.</p>
+    <strong>Rp 45.000</strong>
+    <button class="add-to-cart" onclick="addToCart(this)">Tambah ke Keranjang</button>
+  </div> 
+   <var>
+   </var>
+
+  <!-- PRODUK-PRODUK LAINNYA BISA DITAMBAHKAN PERSIS SEPERTI SEBELUMNYA -->
+
+</section>
+
+<!-- Modal Keranjang -->
+<div id="cartModal">
+  <div class="cart-box">
+    <h2>Keranjang Belanja</h2>
+    <ul id="cartItems"></ul>
+    <strong>Total: Rp <span id="totalPrice">0</span></strong>
+    <br><br>
+    <button onclick="checkout()" class="add-to-cart">Checkout</button>
+    <button onclick="closeCart()" class="add-to-cart" style="background:#aaa;">Tutup</button>
+  </div>
+</div>
+
+<script>
+let cart = [];
+
+function addToCart(button) {
+  const card = button.parentElement;
+  const name = card.getAttribute("data-name");
+  const price = Number(card.getAttribute("data-price"));
+
+  cart.push({ name, price });
+  document.getElementById("cartCount").innerText = cart.length;
+  alert(name + " ditambahkan ke keranjang!");
+}
+
+function openCart() {
+  document.getElementById("cartModal").style.display = "flex";
+  renderCart();
+}
+function closeCart() {
+  document.getElementById("cartModal").style.display = "none";
+}
+
+function renderCart() {
+  const items = document.getElementById("cartItems");
+  items.innerHTML = "";
+
+  let total = 0;
+
+  cart.forEach((item) => {
+    const li = document.createElement("li");
+    li.innerText = item.name + " - Rp " + item.price.toLocaleString();
+    items.appendChild(li);
+    total += item.price;
+  });
+
+  document.getElementById("totalPrice").innerText = total.toLocaleString();
+}
+
+function checkout() {
+  if (cart.length === 0) {
+    alert("Keranjang masih kosong!");
+    return;
+  }
+
+  alert("Terima kasih sudah checkout! Pesananmu sedang diproses 💖");
+  cart = [];
+  document.getElementById("cartCount").innerText = 0;
+  renderCart();
+}
+</script>
+
+<!-- Profile Section -->
+<section id="profile" style="padding:40px;display:flex;align-items:center;gap:30px;background:#ffe9f3;margin:40px;border-radius:20px;">
+  <img src="https://i.pinimg.com/736x/d3/55/b1/d355b161ae919c448657a9539b9ad858.jpg" style="width:180px;height:180px;border-radius:20px;object-fit:cover;">
+  <div style="text-align:left;max-width:600px;">
+    <h2 style="color:#4b2c3b;">PROFILE</h2>
+    <p style="font-size:16px;color:#6b4255;">
+      Fivein Khoirotun Hisaan<br><br>
+      XII-C SAINTEK SMAIT YAPIDH
+    </p>
+  </div>
+</section>
+
+</body>
+</html>
